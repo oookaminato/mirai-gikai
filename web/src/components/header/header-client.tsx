@@ -39,16 +39,12 @@ export function HeaderClient({ difficultyLevel }: HeaderClientProps) {
               aria-label="ホーム"
             >
               <Image
-                src="/img/logo.svg"
-                alt="みらい議会"
-                width={42}
-                height={36}
-              />
-              <Image
-                src="/img/service-logo.svg"
-                alt="みらい議会"
-                width={115}
-                height={21}
+                src="/img/tenjo-logo-black.png"
+                alt="TENJO KANAZAWA RESEARCH HUB"
+                width={91}
+                height={40}
+                className="h-10 w-auto"
+                priority
               />
             </Link>
           </div>
