@@ -4,9 +4,12 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { EXTERNAL_LINKS } from "@/config/external-links";
 import { isInterviewPage } from "@/lib/page-layout-utils";
 import { routes } from "@/lib/routes";
 import { policyLinks, primaryLinks } from "./footer.config";
+
+const UPSTREAM_REPO = "https://github.com/team-mirai/mirai-gikai";
 
 export function Footer() {
   const pathname = usePathname();
@@ -21,6 +24,7 @@ export function Footer() {
         <FooterLogoSection />
         <FooterPrimaryLinks />
         <FooterPolicies />
+        <FooterDisclaimer />
         <FooterCopyright />
       </div>
     </footer>
@@ -30,12 +34,15 @@ export function Footer() {
 function FooterLogoSection() {
   return (
     <div className="flex flex-col items-center text-center mb-9">
-      <Link href={routes.home()} aria-label="みらい議会 トップページ">
+      <Link
+        href={routes.home()}
+        aria-label="TENJO KANAZAWA RESEARCH HUB トップページ"
+      >
         <Image
-          src="/img/logo.svg"
-          alt="みらい議会"
-          width={150}
-          height={128}
+          src="/img/tenjo-logo-black.png"
+          alt="TENJO KANAZAWA RESEARCH HUB"
+          width={180}
+          height={79}
           className="h-auto"
         />
       </Link>
@@ -91,10 +98,40 @@ function FooterPolicies() {
   );
 }
 
+function FooterDisclaimer() {
+  return (
+    <div className="mb-5 flex flex-col items-center gap-2 text-[12px] font-medium text-slate-800">
+      <p>これは政党チームみらいが運営しているものではありません</p>
+      <p>
+        本サービスは、チームみらいが公開するオープンソース「
+        <a
+          href={UPSTREAM_REPO}
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          みらい議会
+        </a>
+        」（AGPL-3.0）をもとに改変したものです。
+      </p>
+      <p>
+        <a
+          href={EXTERNAL_LINKS.GITHUB_REPO}
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          このサービスのソースコード（GitHub）
+        </a>
+      </p>
+    </div>
+  );
+}
+
 function FooterCopyright() {
   return (
     <div className="text-center text-sm font-medium text-slate-800">
-      © 2025 Team Mirai All rights Reserved
+      © 2026 TENJO KANAZAWA RESEARCH HUB
     </div>
   );
 }
